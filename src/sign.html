@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techgarage | Sign In / Sign Up</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Verdana', 'Geneva', 'Tahoma', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+        }
+
+        .form-container h2 {
+            font-size: 2rem;
+            color: #274c77;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-container p.subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Form Styling */
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .auth-form.active {
+            display: flex;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #274c77;
+            box-shadow: 0 0 0 2px rgba(39, 76, 119, 0.2);
+            outline: none;
+        }
+
+        /* Form Buttons */
+        .button {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background-color: #ff8c00;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .button:hover {
+            background-color: #e67e00;
+            transform: translateY(-2px);
+        }
+
+        /* Toggle Link */
+        .toggle-text {
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .toggle-text a {
+            color: #274c77;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toggle-text a:hover {
+            color: #ff8c00;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .form-container h2 {
+                font-size: 1.5rem;
+            }
+
+            .form-group input {
+                padding: 0.7rem;
+            }
+
+            .button {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <!-- Title and Subtitle -->
+        <h2 id="form-title">Login to Techgarage</h2>
+        <p class="subtitle" id="form-subtitle">Welcome back! Please sign in to continue.</p>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active">
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="button">Log In</button>
+        </form>
+
+        <!-- Sign Up Form (Initially hidden) -->
+        <form id="signup-form" class="auth-form">
+            <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-email">Email Address</label>
+                <input type="email" id="signup-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-confirm-password">Confirm Password</label>
+                <input type="password" id="signup-confirm-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="button">Sign Up</button>
+        </form>
+
+        <!-- Toggle Link -->
+        <p class="toggle-text">
+            Don't have an account? <a href="#" id="toggle-link">Sign Up</a>
+        </p>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const toggleLink = document.getElementById('toggle-link');
+        const formTitle = document.getElementById('form-title');
+        const formSubtitle = document.getElementById('form-subtitle');
+        const toggleText = document.querySelector('.toggle-text');
+
+        toggleLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (loginForm.classList.contains('active')) {
+                // Switch to Sign Up
+                loginForm.classList.remove('active');
+                signupForm.classList.add('active');
+                formTitle.textContent = 'Create an Account';
+                formSubtitle.textContent = 'Join Techgarage and get started today.';
+                toggleLink.textContent = 'Log In';
+                toggleText.innerHTML = 'Already have an account? ' + toggleText.innerHTML;
+            } else {
+                // Switch to Log In
+                signupForm.classList.remove('active');
+                loginForm.classList.add('active');
+                formTitle.textContent = 'Login to Techgarage';
+                formSubtitle.textContent = 'Welcome back! Please sign in to continue.';
+                toggleLink.textContent = 'Sign Up';
+                toggleText.innerHTML = 'Don\'t have an account? ' + toggleText.innerHTML;
+            }
+        });
+    </script>
+</body>
+</html>

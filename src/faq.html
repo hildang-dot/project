@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techgarage FAQ</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            font-family: 'Verdana', 'Geneva', 'Tahoma', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- Desktop and Larger Screens (Default styles) --- */
+        /* ---------------------------------------------------- */
+
+        /* Header and Navigation */
+        header {
+            background-color: #274c77;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header nav .logo img {
+            width: 10rem;
+            height: 10rem;
+            border-radius: 50%;
+            margin-top: -3rem;
+        }
+        
+        header nav .logo {
+            margin-left: 12rem;
+        }
+
+        header nav ul {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        header nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 0.5rem 0.75rem;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        header nav ul li a:hover {
+            color: orange;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: black;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 0.4rem 0.4rem;
+            z-index: 100;
+        }
+
+        .dropdown:hover .submenu {
+            display: block;
+        }
+
+        .submenu li a {
+            padding: 0.75rem 1rem;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .submenu li a:hover {
+            color: coral;
+            background-color: #f1f1f1;
+            border-radius: 1.25rem;
+        }
+
+        /* Hero Section */
+        .body {
+            background-image: url(images/motor.jpeg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .body .game {
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 37.5rem;
+            padding: 2.5rem 1.25rem;
+            color: white;
+            border-radius: 0.625rem;
+        }
+
+        .h1-h2 h1 {
+            color: orange;
+            padding-bottom: 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        .h1-h2 h2 {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            padding-bottom: 1.25rem;
+        }
+
+        .btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn h1 {
+            color: orange;
+            padding: 1.875rem 0;
+            font-size: 2rem;
+        }
+
+        .btn button {
+            width: 100%;
+            max-width: 18.75rem;
+            height: 5vh;
+            background-color: orange;
+            border-radius: 1.25rem;
+            border: none;
+            font-size: 1rem;
+            margin-top: 0.625rem;
+            cursor: pointer;
+            transition: background-color 0.5s;
+        }
+
+        .btn button a {
+            text-decoration: none;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn button:hover {
+            background-color: black;
+            color: white;
+        }
+
+        /* FAQ Section */
+        .sec {
+            max-width: 62.5rem;
+            margin: 2.5rem auto;
+            padding: 1.25rem;
+        }
+
+        .sec h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #274c77;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .sec h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: #555;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .faq {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 0.625rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+        }
+
+        .faq button.accord {
+            background-color: #f1f1f1;
+            color: #444;
+            cursor: pointer;
+            padding: 1.125rem 1.5rem;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.125rem;
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq button.accord:hover {
+            background-color: #ddd;
+        }
+
+        .faq button.accord.active {
+            background-color: #274c77;
+            color: white;
+        }
+        
+        .faq button.accord i {
+            transition: transform 0.3s;
+        }
+        
+        .faq button.accord.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq .question {
+            background-color: white;
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .faq .question p, .faq .question ul {
+            padding: 1.25rem 0;
+            margin: 0;
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        .faq .question ul {
+            padding-left: 2.5rem;
+        }
+
+        .faq.active .question {
+            max-height: 500px; /* Adjust as needed for content height */
+        }
+        
+        /* ---------------------------------------------------- */
+        /* --- Tablet and Mobile Styles (Media Queries) --- */
+        /* ---------------------------------------------------- */
+        @media (max-width: 1024px) {
+            header nav .logo {
+                margin: 0;
+            }
+            header nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header nav .logo img {
+                width: 7.5rem;
+                height: 7.5rem;
+                margin-top: -0.625rem;
+            }
+            .h1-h2 h1 {
+                font-size: 2rem;
+            }
+            .h1-h2 h2 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <!-- logo -->
+        <div class="logo">
+          <img src="images/logo.jpg" alt="Techgarage Logo" />
+        </div>
+        <!-- links -->
+        <ul class="menu">
+          <li class="dropdown">
+            <a href="index.html">Home</a>
+          </li>
+          <li class="dropdown">
+            <a href="service.html">Services</a>
+            <ul class="submenu">
+              <li><a href="fixit.html">Troubleshooting</a></li>
+              <li><a href="#">Engine Repair</a></li>
+              <li><a href="#">Brake Repair</a></li>
+              <li><a href="#">AC Repair</a></li>
+              <li><a href="#">Performance</a></li>
+              <li><a href="faq.html">Q/A section</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="about.html">About Us</a>
+            <ul class="submenu">
+              <li><a href="about.html">About us</a></li>
+              <li><a href="#">Our Team</a></li>
+              <li><a href="faq.html">FAQ Page</a></li> 
+              <li><a href="new.html">Our Shop</a></li>
+
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="contact.html">Contact Us</a>
+          </li>
+          <li> <a href="sign.html">Sign up</a> </li>
+        </ul>
+      </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <div class="body">
+      <div class="game">         
+        <div class="h1-h2">
+          <h1>WELCOME TO <br>TECHGARAGE</h1>
+          <h2>Your ultimate ready to go website</h2>
+        </div>
+        <div class="btn">
+          <button><a href="contact.html">STRANDED ? GET HELP NOW!!</a></button>
+          <h1>OR</h1>
+          <button><a href="fixit.html">FIX IT YOURSELF</a></button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="sec" id="sec">
+        <h1>FREQUENTLY ASKED QUESTIONS</h1>
+        <h2>General Service Questions</h2>
+        
+        <div class="faq">
+          <button class="accord">
+            What is urgent Garage Rescue?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              We are a roadside assistance service dedicated to providing rapid, on-the-spot help for common car troubles. Our goal is to get you back on the road quickly and safely without the need for an expensive tow. 
+            </p>
+          </div>
+        </div>
+        
+        <div class="faq">
+          <button class="accord">
+            How quickly can you get to me?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question"> 
+            <p>
+              Our response time is top priority. We dispatch the nearest available mechanic in our network to your location immediately after you submit a request. The exact time will depend on traffic and your distance from our nearest technician, but we always strive for the fastest possible response.
+            </p>
+          </div>
+        </div>
+        
+        <div class="faq">
+          <button class="accord">
+            What are your hours of operation?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              We are available 24/7, 365 days a year. Car problems can happen anytime, so our team is always ready to help, day and night.
+            </p>
+          </div>
+        </div>
+        
+        <h2>Pricing and Payment</h2>
+        <div class="faq">
+          <button class="accord">
+            How much does the service cost?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              Our pricing is transparent and competitive. The final cost depends on the type of service required. We will provide a clear estimate before any work begins, so you'll know the price upfront.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <button class="accord">
+            Do you provide a quote before starting work?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              Yes, absolutely. Once our mechanic assesses the problem, they will provide a detailed quote for the repair. No work will be performed until you approve the price. 
+            </p>
+          </div>
+        </div>
+        
+        <div class="faq">
+          <button class="accord">
+            What payment method do you accept?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              We accept all major credit and debit cards, and Mobile Money. Our team is equipped to process secure payments on-site.
+            </p>
+          </div>
+        </div>
+        
+        <h1>Our Mechanics and Services</h1>
+        <div class="faq">
+          <button class="accord">
+            Are your mechanics certified?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              All of our technicians are experienced professionals who are vetted for their expertise and reliability. We ensure they have the skills to handle a wide range of common roadside problems.
+            </p>
+          </div>
+        </div>
+        
+        <div class="faq">
+          <button class="accord">
+            What kind of problems can you fix?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question"> 
+            <p>
+              We specialize in common car troubles that can be resolved on the spot including:
+            </p>
+            <ul>
+              <li>Jump-starting a dead battery</li>
+              <li>Changing a flat tire</li>
+              <li>Delivering fuel</li>
+              <li>Opening locked doors</li>
+              <li>Minor mechanical issues and diagnostics</li>
+            </ul>
+            <p>
+              If the problem is too complex for a roadside repair, our technicians can help arrange for a tow to a nearby garage and also help provide a cab for you.
+            </p>
+          </div>
+        </div>
+        
+        <h2>Safety and Procedures</h2>
+        <div class="faq">
+          <button class="accord">
+            What should I do while I wait for help to arrive?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              Your safety is our priority. While you wait, please find a safe place to pull over, away from traffic. Turn on your hazard lights and if possible, place safety triangles or flares behind your vehicle. Stay inside your vehicle with your doors locked until our technician arrives.
+            </p>
+          </div>
+        </div>
+        
+        <div class="faq">
+          <button class="accord">
+            What if I have a major problem that can't be fixed on the road?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              Our technicians will perform a quick diagnosis. If the issue is a major one, they will not proceed with an unfeasible repair. Instead, they will help you coordinate a tow to a trusted garage, ensuring you get the comprehensive service you need.
+            </p>
+          </div>
+        </div>
+        
+        <h1>Self-Fix Questions</h1>
+        <div class="faq">
+          <button class="accord">
+            What kind of problem can I fix myself?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              For minor issues like checking your oil, refilling washer fluid, or identifying a fuse problem, you may be able to fix them yourself.
+            </p>
+          </div>
+        </div>
+        
+        <div class="faq">
+          <button class="accord">
+            Do you have guides to help me fix problems on my own?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="question">
+            <p>
+              Yes we do! Please visit our "Fix it yourself" section for step-by-step instructions on how to handle simple car maintenance and minor issues safely. This resource is designed to empower you with knowledge and get you back on the road without waiting for a technician.
+            </p>
+          </div>
+        </div>
+    </div>
+    
+    <script>
+      const accords = document.querySelectorAll(".accord");
+
+      accords.forEach(button => {
+        button.addEventListener("click", () => {
+          const parentFaq = button.parentElement;
+          const question = button.nextElementSibling;
+          
+          // Close all other accordions
+          document.querySelectorAll(".faq.active").forEach(activeFaq => {
+            if (activeFaq !== parentFaq) {
+              activeFaq.classList.remove("active");
+              activeFaq.querySelector(".accord").classList.remove("active");
+              activeFaq.querySelector(".question").style.maxHeight = "0";
+            }
+          });
+
+          // Toggle the current accordion
+          parentFaq.classList.toggle("active");
+          button.classList.toggle("active");
+          if (parentFaq.classList.contains("active")) {
+            question.style.maxHeight = question.scrollHeight + "px";
+          } else {
+            question.style.maxHeight = "0";
+          }
+        });
+      });
+    </script>
+</body>
+</html>

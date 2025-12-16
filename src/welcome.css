@@ -1,0 +1,148 @@
+/* General Reset and Variables (Matching your site's colors) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+:root {
+    /* *** Matching Your Existing Colors *** */
+    --primary-color: #274c77; /* Deep Blue (From your sho.css) */
+    --accent-color: #ff8c00; /* Vibrant Orange (From your sho.css) */
+    --text-color: #333;
+
+}
+
+body {
+    background-image: url(images/bg4.jpg);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: var(--text-color);
+}
+
+/* --- Navigation Bar (Styled similarly to your main header) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--primary-color); /* Uses your primary color */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .logo h1 {
+    color: white; /* Logo text color for contrast on the blue background */
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* --- Main Welcome Section --- */
+.welcome-section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    /* Clean, soft gradient for a modern feel */
+    background: linear-gradient(180deg, var(--light-bg) 0%, #fff 100%); 
+}
+
+.content-box {
+    max-width: 900px;
+}
+
+.content-box h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--primary-color); /* Uses the deep blue for main headline */
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.content-box .tagline {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    margin-bottom: 40px;
+    color: #f3eeee;
+}
+
+/* --- Call to Action Buttons --- */
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 30px; /* Using rounder edges similar to your shop buttons */
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
+    margin: 10px;
+}
+
+.cta-button.primary {
+    background-color: var(--accent-color); /* Uses the vibrant orange */
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(255, 140, 0, 0.4);
+}
+
+.cta-button.primary:hover {
+    background-color: #e67e00;
+    transform: translateY(-2px);
+}
+
+.cta-button.secondary {
+    /* Login button style */
+    background-color: transparent;
+    color: white; /* White text on the primary blue header */
+    border: 2px solid white;
+}
+
+.cta-button.secondary:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-color: white;
+}
+
+/* --- Features Grid --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+    text-align: left;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--accent-color); /* Pop of orange for emphasis */
+}
+
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* --- Footer (Matching your existing footer style) --- */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--dark-bg); /* Uses your dark background color */
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+    .content-box h1 {
+        font-size: 2.5rem;
+    }
+    .features-grid {
+        margin-top: 30px;
+    }
+}
